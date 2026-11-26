@@ -1,6 +1,6 @@
 ﻿namespace dichotomie
 {
-    internal class Program
+    public class Program
     {
         static void Main(string[] args)
         {
@@ -23,28 +23,7 @@
            
             Console.WriteLine("-------------------\nTri des prénoms");
             //Imaginons que je veuille verifier l'ordre des prenoms
-            #region triTableau
-            for (i = 0; i < prenoms.Length - 1; i++)
-            {
-                int lePlusPetit;
-                lePlusPetit = i;
-                for (j = i + 1; j < prenoms.Length; j++)
-                {
-                    if (prenoms[lePlusPetit].CompareTo(prenoms[j]) > 0)
-                    {
-                        lePlusPetit = j;
-                    }
-                }
-                string temporaire;
-                temporaire = prenoms[i];
-                prenoms[i] = prenoms[lePlusPetit];
-                prenoms[lePlusPetit] = temporaire;
-            }
-            for (i = 0; i < prenoms.Length; i++)
-            {
-                Console.WriteLine(prenoms[i]);
-            }
-            #endregion
+            trierTableau(prenoms);
 
             Console.WriteLine("------------------");
 
@@ -52,16 +31,16 @@
             Console.WriteLine("Ecrivez le prenom que vous recherchez (attention a la casse)");
             prenomCible = Console.ReadLine();
 
-            if (dichotomie(prenoms, prenomCible) == 0)
+            if (CalcDichotomie(prenoms, prenomCible) == 0)
             {
                 Console.WriteLine("Le prénom n'est pas dans la liste ou celle-ci est vide");
             }
             else
             {
-                Console.WriteLine("Le prénom est en position " + dichotomie(prenoms, prenomCible));
+                Console.WriteLine("Le prénom est en position " + CalcDichotomie(prenoms, prenomCible));
             }
         }
-        static int dichotomie(string[] listePrenoms, string cible) 
+        static public int CalcDichotomie(string[] listePrenoms, string cible) 
         {
             bool jackpot, finRecherche;
             int i, borneMax, borneMin, median, compteurIdentite;
@@ -144,6 +123,32 @@
                     return 0;
                 }
             }
+        }
+
+        static public void trierTableau(string[] aTrier)
+        {
+            int i, j;
+            for (i = 0; i < aTrier.Length - 1; i++)
+            {
+                int lePlusPetit;
+                lePlusPetit = i;
+                for (j = i + 1; j < aTrier.Length; j++)
+                {
+                    if (aTrier[lePlusPetit].CompareTo(aTrier[j]) > 0)
+                    {
+                        lePlusPetit = j;
+                    }
+                }
+                string temporaire;
+                temporaire = aTrier[i];
+                aTrier[i] = aTrier[lePlusPetit];
+                aTrier[lePlusPetit] = temporaire;
+            }
+            for (i = 0; i < aTrier.Length; i++)
+            {
+                Console.WriteLine(aTrier[i]);
+            }
+
         }
     }
 } 
