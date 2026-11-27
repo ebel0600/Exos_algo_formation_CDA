@@ -20,7 +20,7 @@ namespace DichotomieTest2
         }
 
         //[Theory]
-        //[InlineData(new string[]{"Angele", "Theo", "Bruno", "Carole", "Bertrand", "Steven", "Neo"}, new string[] { "Angele", "Bertrand", "Bruno", "Carole", "Neo", "Steven", "Theo" } )]
+        //[InlineData(new string[] { "Angele", "Theo", "Bruno", "Carole", "Bertrand", "Steven", "Neo" }, new string[] { "Angele", "Bertrand", "Bruno", "Carole", "Neo", "Steven", "Theo" })]
         //public void TesTriTableau(string[] listePrenoms, string[] listeRangee)
         //{
         //    Program.trierTableau(listePrenoms);

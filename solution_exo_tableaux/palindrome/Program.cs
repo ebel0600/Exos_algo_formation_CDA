@@ -1,45 +1,54 @@
-﻿namespace palindrome
+﻿using System.Text.RegularExpressions;
+namespace palindrome
 {
-    internal class Program
+    public class Program
     {
         static void Main(string[] args)
         {
             //declaration
             string unTexte;
-            int i, j;
-            bool estPalindrome;
 
             //saisie
             Console.WriteLine("Entrez un texte à soumettre au test du palindrome, terminé par point");
             unTexte = Console.ReadLine();
-            estPalindrome = true;
 
-            //traitement
-            if (unTexte ==".")
+            //affichage resultat
+            switch (LePalindrome(unTexte)){
+                case 0: Console.WriteLine("Le texte est vide");
+                    break;
+                case 1: Console.WriteLine("Le texte n'est pas un palindrome");
+                    break;
+                case 2: Console.WriteLine("Le texte est un palindrome");
+                    break;
+            }
+
+        }
+
+        static public int LePalindrome(string leTexte)
+        {
+            string texte = Regex.Replace(leTexte,@"\s",string.Empty);
+            int i, j;
+            if (texte == "." | texte.Length == 0)
             {
-                Console.WriteLine("La chaine est vide !");
+                return 0;
             }
             else
             {
-                i = 0; j = unTexte.Length - 2;
-                while (i <= j && estPalindrome)
+                i = 0; j = texte.Length - 2;
+                while (i <= j)
                 {
-                    if (unTexte[i] != unTexte[j])
+                    if (texte.ToLower()[i] != texte.ToLower()[j])
                     {
-                        estPalindrome = false;
+                        return 1;
                     }
                     i++;
                     j--;
                 }
-                if (estPalindrome)
-                {
-                    Console.WriteLine("La phrase est un palindrome");
-                }
-                else
-                {
-                    Console.WriteLine("La phrase n'est pas un palindrome");
-                }
             }
+            return 2;
         }
     }
+
+
+    
 }
