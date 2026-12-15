@@ -13,13 +13,6 @@ namespace TestPalindrome
         }
 
         [TestMethod]
-        public void TestChaineVide2()
-        {
-            string texteTest = "";
-            Assert.AreEqual(0, Program.LePalindrome(texteTest));
-        }
-
-        [TestMethod]
         public void TestEstNonPalindromePair()
         {
             string texteTest = "solide.";
