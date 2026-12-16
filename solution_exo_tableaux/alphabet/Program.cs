@@ -1,11 +1,11 @@
 ﻿namespace alphabet
 {
-    internal class Program
+    public class Program
     {
         static void Main(string[] args)
         {
             //declaration
-            int i, j;
+            int i;
             string unTexte;
             char[] alphabet = new char[26];
             int[] effectifs = new int[26];
@@ -23,7 +23,10 @@
             unTexte = Console.ReadLine();
 
             //traitement
-            if (unTexte.Length < 120)
+            CompteurAlphabet(alphabet, effectifs, unTexte);
+
+            //affichage de resultat
+            if (effectifs[0] == -1)
             {
                 Console.WriteLine("Texte trop court !");
             }
@@ -31,21 +34,32 @@
             {
                 for (i = 0; i < alphabet.Length; i++)
                 {
-                    for(j = 0; j < unTexte.Length; j++)
+                    Console.WriteLine("Nombre de " + alphabet[i] + " dans le texte : " + effectifs[i]);
+                }
+            }
+            
+        }
+
+        public static void CompteurAlphabet(char[] alphab, int[] effectif, string leTexte)
+        {
+            if (leTexte.Trim().Length < 120)
+            {
+                effectif[0] -= 1; 
+            }
+            else
+            {
+                int i, j;
+                for (i = 0; i < alphab.Length; i++)
+                {
+                    for (j = 0; j < leTexte.Length; j++)
                     {
-                        if (alphabet[i] == unTexte.ToLower()[j])
+                        if (alphab[i] == leTexte.ToLower()[j])
                         {
-                            effectifs[i]++;
+                            effectif[i]++;
                         }
                     }
                 }
-                //affichage de resultat
-                for(i=0; i < alphabet.Length; i++)
-                {
-                    Console.WriteLine("Nombre de "+alphabet[i]+" dans le texte : " + effectifs[i]);
-                }
             }
-
         }
     }
 }

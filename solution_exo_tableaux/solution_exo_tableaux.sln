@@ -19,7 +19,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "emprunt", "emprunt\emprunt.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DichotomieTest2", "DichotomieTest2\DichotomieTest2.csproj", "{81581B99-A699-4BCD-A813-B839BF464100}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestPalindrome", "TestPalindrome\TestPalindrome.csproj", "{2AD1CD74-C040-49BB-A9CA-9D76EEF214B3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestPalindrome", "TestPalindrome\TestPalindrome.csproj", "{2AD1CD74-C040-49BB-A9CA-9D76EEF214B3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "alphabetTest", "alphabetTest\alphabetTest.csproj", "{600BFC59-735D-44E7-83B6-CAC0FF89F126}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -63,6 +65,10 @@ Global
 		{2AD1CD74-C040-49BB-A9CA-9D76EEF214B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2AD1CD74-C040-49BB-A9CA-9D76EEF214B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2AD1CD74-C040-49BB-A9CA-9D76EEF214B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{600BFC59-735D-44E7-83B6-CAC0FF89F126}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{600BFC59-735D-44E7-83B6-CAC0FF89F126}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{600BFC59-735D-44E7-83B6-CAC0FF89F126}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{600BFC59-735D-44E7-83B6-CAC0FF89F126}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
